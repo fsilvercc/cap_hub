@@ -176,13 +176,11 @@ dialog::backdrop{background:rgba(20,10,5,.55)}
 .foot{margin-top:72px;background:#1d1a17;color:#d9cfc4;padding:32px 0;font-size:14px}
 .foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .foot b{color:#fff}
-.vrow{display:flex;gap:8px;flex-wrap:wrap}.vrow[hidden]{display:none}
-.views{display:inline-flex;align-items:baseline;gap:6px;margin-top:8px;background:rgba(255,255,255,.08);border-radius:999px;padding:4px 14px}
-.views strong{color:var(--yel);font-size:18px;font-variant-numeric:tabular-nums}
+.hits{display:block;margin-top:10px;min-height:20px}.hits[hidden]{display:none}.hits img{vertical-align:middle;display:block}
 </style>
 <footer class="foot">
   <div class="wrap">
-    <div><b>會考五科複習總站</b><br>製作：陳國坤（桃園市立過嶺國民中學）<br>聯絡信箱：<a href="mailto:fsilver@mail.gljh.tyc.edu.tw" style="color:#fff;overflow-wrap:anywhere">fsilver@mail.gljh.tyc.edu.tw</a><br><span class="vrow" id="views" hidden><span class="views">今日瀏覽 <strong id="viewsT">–</strong> 次</span><span class="views">累計瀏覽 <strong id="viewsN">–</strong> 次</span></span></div>
+    <div><b>會考五科複習總站</b><br>製作：陳國坤（桃園市立過嶺國民中學）<br>聯絡信箱：<a href="mailto:fsilver@mail.gljh.tyc.edu.tw" style="color:#fff;overflow-wrap:anywhere">fsilver@mail.gljh.tyc.edu.tw</a><span class="hits" id="hits" hidden></span></div>
     <div>試題來源：<a href="https://cap.rcpet.edu.tw/" target="_blank" rel="noopener" style="color:#fff">國中教育會考官方網站</a>歷屆試題本與參考答案<br>僅供學生複習使用</div>
   </div>
 </footer>
@@ -200,10 +198,6 @@ dialog::backdrop{background:rgba(20,10,5,.55)}
 </dialog>
 
 <script>
-/* ===== 瀏覽次數計數器設定 =====
-   到 https://www.goatcounter.com 免費註冊，填入你選的代碼（例如 capkk），
-   並在 GoatCounter 的 Settings 勾選「Allow adding visitor counts on your website」。 */
-const GOATCOUNTER_CODE='';
 {
 const S=[
  {k:'chi',g:'國',n:'國文',u:'https://fsilvercc.github.io/chinese_cap/',y:'111–115',e:'含 111 補考',t:['五大領域分類','題組附閱讀資料'],f:['題組作答時自動附上閱讀文本','可依主題、出題頻率、年份排序'],m:'國文 70 分鐘＋寫作測驗 50 分鐘'},
@@ -259,21 +253,16 @@ document.getElementById('ptCancel').addEventListener('click',()=>dlg.close());
 document.getElementById('dlgF').addEventListener('submit',()=>{plan=draft;try{localStorage.setItem(KEY,JSON.stringify(plan))}catch(e){}renderToday()});
 renderToday();
 
-// 瀏覽次數（GoatCounter）
-if(GOATCOUNTER_CODE){
- const base=`https://${GOATCOUNTER_CODE}.goatcounter.com`;
- const sc=document.createElement('script');
- sc.async=true;sc.src='https://gc.zgo.at/count.js';sc.dataset.goatcounter=base+'/count';
- document.body.appendChild(sc);
- const get=q=>fetch(base+'/counter/TOTAL.json'+q).then(r=>r.ok?r.json():null).then(j=>j&&j.count!=null?String(j.count):null).catch(()=>null);
- const n=new Date(),ymd=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`;
- Promise.all([get(`?start=${ymd}&end=${ymd}`),get('')]).then(([t,a])=>{
-  if(a==null)return;
-  document.getElementById('viewsN').textContent=a;
-  document.getElementById('viewsT').textContent=t==null?'0':t;
-  document.getElementById('views').hidden=false;
- });
-}
+// 瀏覽計數（hits.sh，與自然科網站相同）：只在 GitHub Pages 上計數，預覽頁不計；服務連不上時自動隱藏
+{const b=document.getElementById("hits");
+if(location.hostname.endsWith(".github.io")){
+  const key=location.hostname+location.pathname.replace(/index\.html$/,"").replace(/\/+$/,"");
+  const a=document.createElement("a"),i=document.createElement("img");
+  a.href="https://hits.sh/"+key+"/";a.target="_blank";a.rel="noopener";
+  i.alt="瀏覽次數";i.onload=()=>{b.hidden=false};
+  i.src="https://hits.sh/"+key+".svg?view=today-total&style=flat&label="+encodeURIComponent("瀏覽次數（今日／累計）")+"&color=d8432b&labelColor=4a5560";
+  a.append(i);b.append(a);
+}}
 
 // 倒數
 const target=new Date(2027,4,15,8,30,0);
