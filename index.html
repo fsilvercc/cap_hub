@@ -24,7 +24,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 <body>
 
 <style>
-.top{background:var(--red);color:#fff}
+.top{background:var(--red);color:#fff;transition:background .6s}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:14px}
 .brand{font-weight:900;font-size:18px;text-decoration:none;display:flex;align-items:center;gap:10px}
 .brand b{background:var(--yel);color:#1d1a17;border-radius:8px;padding:2px 8px}
@@ -45,7 +45,8 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 </header>
 
 <style>
-.hero{background:var(--red);color:#fff;padding:28px 0 120px;position:relative}
+.hero{background:var(--red);color:#fff;padding:28px 0 120px;position:relative;transition:background .6s}
+.hero .mood{display:inline-block;background:rgba(0,0,0,.22);border-radius:999px;padding:4px 14px;font-size:15px;font-weight:700;margin-bottom:14px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
 .hero h1{font-size:clamp(36px,6vw,60px);font-weight:900;line-height:1.05}
 .hero p{font-size:17px;max-width:34em;margin:16px 0 0;color:#ffe9e3}
@@ -82,6 +83,7 @@ dialog::backdrop{background:rgba(20,10,5,.55)}
 <section class="hero" id="top">
   <div class="wrap">
     <div>
+      <div class="mood" id="mood" hidden></div>
       <h1>國英數社自<br>一站練到會考</h1>
       <p>五科歷屆試題都整理成心智圖：先看哪些考點最常考，再直接線上作答、對答案、看解析，答錯的題目自動收進錯題本。</p>
       <div class="today" id="today"></div>
@@ -228,6 +230,13 @@ function renderToday(){
  document.querySelectorAll('.sc.pick').forEach(e=>e.classList.remove('pick'));
  const ks=plan[wd]||[];
  const subs=S.filter(s=>ks.includes(s.k));
+ // 主色跟著當天第一個科目換；休息或只練錯題本時維持紅色
+ const HC={chi:'#c8372d',eng:'#2a5fc4',mat:'#b86a00',soc:'#7d5126',nat:'#23794a'};
+ const f=subs[0];
+ const root=document.documentElement;
+ if(f)root.style.setProperty('--red',HC[f.k]);else root.style.removeProperty('--red');
+ const md=document.getElementById('mood');
+ md.hidden=!f;md.textContent=f?`今天是${f.n}日`:'';
  let h=`週${DN[wd]}的練習：`;
  if(!ks.length)h+='<span>今天休息，明天再衝！</span>';
  h+=subs.map(s=>`<a href="${s.u}" target="_blank" rel="noopener">${s.n}</a>`).join('');
