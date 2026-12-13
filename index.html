@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>會考五科複習總站</title>
+<meta name="claude:search" content="國中教育會考五科歷屆試題複習網站的統整入口頁。學生從這裡進入國文、英語、數學、社會、自然五個心智圖作答網站，並看到會考倒數、自訂每週練習排程、考程、使用方式，並連到國中教育會考官方網站。紅色主視覺搭配五科各自的色塊卡片，像一張考前衝刺總表。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf3,#17130f);--ink:light-dark(#1d1a17,#f4ede4);--soft:light-dark(#5d554c,#bdb2a5);--red:light-dark(#d8432b,#c43a24);--yel:#ffd23f;--card:light-dark(#ffffff,#221c17);--line:light-dark(#eadfce,#3a3029);
+--chi:#c8372d;--eng:#2a66d6;--mat:#e39a07;--soc:#8a5a2b;--nat:#2e9358}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--red);color:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:14px}
+.brand{font-weight:900;font-size:18px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand b{background:var(--yel);color:#1d1a17;border-radius:8px;padding:2px 8px}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{text-decoration:none;font-weight:500;padding:8px 12px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{background:rgba(255,255,255,.18);outline:none}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><b>會考</b>五科複習總站</a>
+    <nav class="nav">
+      <a href="#subjects">五科入口</a>
+      <a href="#schedule">考程</a>
+      <a href="#howto">使用方式</a>
+      <a href="https://cap.rcpet.edu.tw/" target="_blank" rel="noopener">會考官網 ↗</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--red);color:#fff;padding:28px 0 120px;position:relative}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero h1{font-size:clamp(36px,6vw,60px);font-weight:900;line-height:1.05}
+.hero p{font-size:17px;max-width:34em;margin:16px 0 0;color:#ffe9e3}
+.cd{background:#1d1a17;color:#fff;border-radius:20px;padding:22px 24px}
+.cd small{display:block;color:#d9cfc4;font-size:14px}
+.cd .days{font-size:clamp(56px,9vw,88px);font-weight:900;line-height:1;color:var(--yel);margin:6px 0 2px}
+.cd .days span{font-size:22px;color:#fff;margin-left:6px}
+.cd .hms{font-variant-numeric:tabular-nums;font-size:18px;color:#fff}
+.cd .note{margin-top:10px;font-size:13px;color:#a99d90}
+.today{margin-top:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:16px}
+.today a{background:var(--yel);color:#1d1a17;font-weight:700;text-decoration:none;padding:8px 16px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.today a:focus-visible,.edit:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.edit{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7);border-radius:999px;min-height:44px;padding:6px 14px;font:inherit;font-size:15px;cursor:pointer}
+.edit:hover{background:rgba(255,255,255,.15)}
+dialog{border:0;border-radius:20px;padding:0;max-width:min(640px,calc(100vw - 24px));width:100%;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(20,10,5,.55)}
+.dlg{padding:22px}
+.dlg h3{font-size:22px;font-weight:900}
+.dlg>p{color:var(--soft);font-size:15px;margin:6px 0 16px}
+.pt{display:grid;grid-template-columns:3.2em repeat(6,minmax(0,1fr));gap:6px;align-items:center}
+.pt .h{font-size:13px;color:var(--soft);text-align:center}
+.pt .d{font-weight:700;font-size:15px}
+.pt .d.now{color:var(--red)}
+.tg{min-height:44px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--soft);font:inherit;font-size:15px;font-weight:700;cursor:pointer;padding:0}
+.tg[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.tg:focus-visible{outline:3px solid var(--yel);outline-offset:1px}
+.acts{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px}
+.acts button{min-height:44px;border-radius:999px;font:inherit;font-weight:700;padding:0 18px;cursor:pointer;border:2px solid var(--line);background:transparent;color:var(--ink)}
+.acts .ok{background:var(--red);border-color:var(--red);color:#fff}
+.acts .ok:focus-visible,.acts button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media(max-width:480px){.pt{gap:4px}.tg{font-size:14px}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>國英數社自<br>一站練到會考</h1>
+      <p>五科歷屆試題都整理成心智圖：先看哪些考點最常考，再直接線上作答、對答案、看解析，答錯的題目自動收進錯題本。</p>
+      <div class="today" id="today"></div>
+    </div>
+    <div class="cd" aria-live="off">
+      <small>距離 116 年國中教育會考</small>
+      <div class="days" id="cdDays">–<span>天</span></div>
+      <div class="hms" id="cdHms">&nbsp;</div>
+      <div class="note" id="cdNote">預計 2027/5/15（六）開考，實際日期依<a href="https://cap.rcpet.edu.tw/" target="_blank" rel="noopener" style="color:#ffd23f">會考官方網站</a>公告為準</div>
+    </div>
+  </div>
+</section>
+
+<style>
+.subs{margin-top:-88px;position:relative}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+.sc{--c:#999;background:var(--card);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(60,30,10,.12);border:1px solid var(--line)}
+.sc .hd{background:var(--c);color:#fff;padding:18px 20px 16px;display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+.sc .gl{font-size:64px;font-weight:900;line-height:.9}
+.sc .yr{text-align:right;font-size:13px;line-height:1.35}
+.sc .yr b{display:block;font-size:20px;font-weight:900}
+.sc .bd{padding:16px 20px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.sc h3{font-size:20px;font-weight:900}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 14%,transparent);color:light-dark(color-mix(in srgb,var(--c) 75%,#000),color-mix(in srgb,var(--c) 45%,#fff));font-weight:500}
+.sc ul{margin:0;padding-left:1.1em;color:var(--soft);font-size:15px}
+.sc .time{font-size:14px;color:var(--soft);border-top:1px dashed var(--line);padding-top:10px;margin-top:auto}
+.go{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--c);color:#fff;text-decoration:none;font-weight:700;border-radius:12px;min-height:48px;font-size:16px}
+.go:hover{filter:brightness(1.08)}
+.go:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.sc.pick{outline:4px solid var(--yel);outline-offset:3px}
+</style>
+<section class="subs" id="subjects">
+  <div class="wrap">
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<style>
+.band{padding:72px 0 8px}
+.band h2{font-size:clamp(28px,4vw,40px);font-weight:900}
+.band .lead{color:var(--soft);margin:10px 0 28px;max-width:40em}
+.days2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.day h3{font-size:18px;margin-bottom:14px}
+.row{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;align-items:center;margin:8px 0}
+.row .t{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+.bar{height:36px;border-radius:10px;color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;padding:0 12px;white-space:nowrap}
+.src{font-size:13px;color:var(--soft);margin-top:14px}
+.off{margin-top:24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#1d1a17;color:#fff;border-radius:20px;padding:22px 24px}
+.off h3{font-size:20px;font-weight:900}
+.off p{margin:4px 0 0;color:#d9cfc4;font-size:15px}
+.off a{background:var(--yel);color:#1d1a17;font-weight:700;text-decoration:none;padding:10px 20px;border-radius:999px;min-height:48px;display:inline-flex;align-items:center;white-space:nowrap}
+.off a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+</style>
+<section class="band" id="schedule">
+  <div class="wrap">
+    <h2>兩天、六節：先熟悉考試節奏</h2>
+    <p class="lead">下表是 115 年會考的考程，長條長度代表作答時間。練習時可以照這個順序與時間整份計時，116 年考程請以公告為準。</p>
+    <div class="days2" id="days"></div>
+    <p class="src">資料：115 年國中教育會考考試日程表（一般試場）。</p>
+    <div class="off">
+      <div><h3>國中教育會考官方網站</h3><p>最新公告、考試日程、報名資訊、歷屆試題與參考答案、成績查詢，都以官方網站為準。</p></div>
+      <a href="https://cap.rcpet.edu.tw/" target="_blank" rel="noopener">前往會考官網 →</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;position:relative}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;font-weight:900;font-size:18px;margin-bottom:12px}
+.step h3{font-size:18px;margin-bottom:6px}
+.step p{margin:0;color:var(--soft);font-size:15px}
+.tip{margin-top:20px;background:var(--yel);color:#1d1a17;border-radius:16px;padding:16px 20px;font-size:15px}
+</style>
+<section class="band" id="howto">
+  <div class="wrap">
+    <h2>每一科都用同一套方法練</h2>
+    <p class="lead">五個網站的操作方式一樣，學會一科，其他四科就會用。</p>
+    <div class="steps">
+      <div class="step"><h3>看心智圖找高頻考點</h3><p>依主題展開心智圖，每個考點標出歷年出題數；可改用出題頻率或年份排序，先攻最常考的。</p></div>
+      <div class="step"><h3>點考點直接作答</h3><p>題目就在考點底下，作答後立即對答案、看解析；也能選一個年度整份練習。</p></div>
+      <div class="step"><h3>錯題本自動整理</h3><p>答錯的題目會自動收進錯題本，考前回頭只練自己錯過的題目最有效率。</p></div>
+      <div class="step"><h3>看學習紀錄，再重來</h3><p>學習紀錄顯示每個主題的答對情形；想重新挑戰時，可以全部重置。</p></div>
+    </div>
+    <div class="tip">作答紀錄與錯題本存在你目前使用的這台裝置與瀏覽器裡。換電腦、換手機或清除瀏覽紀錄後會看不到，建議固定用同一台裝置練習。</div>
+  </div>
+</section>
+
+<style>
+.foot{margin-top:72px;background:#1d1a17;color:#d9cfc4;padding:32px 0;font-size:14px}
+.foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.foot b{color:#fff}
+.vrow{display:flex;gap:8px;flex-wrap:wrap}.vrow[hidden]{display:none}
+.views{display:inline-flex;align-items:baseline;gap:6px;margin-top:8px;background:rgba(255,255,255,.08);border-radius:999px;padding:4px 14px}
+.views strong{color:var(--yel);font-size:18px;font-variant-numeric:tabular-nums}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <div><b>會考五科複習總站</b><br>製作：陳國坤（桃園市立過嶺國民中學）<br><span class="vrow" id="views" hidden><span class="views">今日瀏覽 <strong id="viewsT">–</strong> 次</span><span class="views">累計瀏覽 <strong id="viewsN">–</strong> 次</span></span></div>
+    <div>試題來源：<a href="https://cap.rcpet.edu.tw/" target="_blank" rel="noopener" style="color:#fff">國中教育會考官方網站</a>歷屆試題本與參考答案<br>僅供學生複習使用</div>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlgT">
+  <form class="dlg" method="dialog" id="dlgF">
+    <h3 id="dlgT">排我的每週練習表</h3>
+    <p>點選每一天要練的科目，可以一天練好幾科。設定只存在這台裝置的瀏覽器裡。</p>
+    <div class="pt" id="pt"></div>
+    <div class="acts">
+      <button type="button" id="ptReset">恢復預設</button>
+      <span style="display:flex;gap:10px"><button type="button" id="ptCancel">取消</button><button type="submit" class="ok">儲存</button></span>
+    </div>
+  </form>
+</dialog>
+
+<script>
+/* ===== 瀏覽次數計數器設定 =====
+   到 https://www.goatcounter.com 免費註冊，填入你選的代碼（例如 capkk），
+   並在 GoatCounter 的 Settings 勾選「Allow adding visitor counts on your website」。 */
+const GOATCOUNTER_CODE='';
+{
+const S=[
+ {k:'chi',g:'國',n:'國文',u:'https://fsilvercc.github.io/chinese_cap/',y:'111–115',e:'含 111 補考',t:['五大領域分類','題組附閱讀資料'],f:['題組作答時自動附上閱讀文本','可依主題、出題頻率、年份排序'],m:'國文 70 分鐘＋寫作測驗 50 分鐘'},
+ {k:'eng',g:'英',n:'英語',u:'https://fsilvercc.github.io/english_cap/',y:'110–115',e:'含補考',t:['字彙','文法','語用','克漏字','閱讀理解'],f:['可切換單題或題組作答','可依主題、年份、出題頻率排序'],m:'閱讀 60 分鐘＋聽力 25 分鐘'},
+ {k:'mat',g:'數',n:'數學',u:'https://fsilvercc.github.io/math-cap/',y:'111–115',e:'選擇＋非選擇',t:['數與量','代數','坐標與函數','幾何','統計與機率'],f:['第 1–15 題多附解題影片','可依年份整份練習，錯題本可匯出'],m:'數學 80 分鐘'},
+ {k:'soc',g:'社',n:'社會',u:'https://fsilvercc.github.io/society_cap/',y:'108–115',e:'含補考',t:['地理','歷史','公民','27 個主題'],f:['作答後直接看解析','可依主題或年份瀏覽'],m:'社會 70 分鐘'},
+ {k:'nat',g:'自',n:'自然',u:'https://fsilvercc.github.io/nature_cap/',y:'111–115',e:'含 111 補考',t:['生物','化學','物理','地球科學'],f:['列出五年來每年都考的考點','附解析，錯題本可匯出'],m:'自然 70 分鐘'}
+];
+const grid=document.getElementById('grid');
+grid.innerHTML=S.map(s=>`<article class="sc" id="sub-${s.k}" style="--c:var(--${s.k})">
+ <div class="hd"><div class="gl">${s.g}</div><div class="yr"><b>${s.y}</b>年 歷屆試題<br>${s.e}</div></div>
+ <div class="bd"><h3>會考${s.n}心智圖</h3>
+ <div class="tags">${s.t.map(x=>`<span>${x}</span>`).join('')}</div>
+ <ul>${s.f.map(x=>`<li>${x}</li>`).join('')}</ul>
+ <div class="time">考試時間：${s.m}</div>
+ <a class="go" href="${s.u}" target="_blank" rel="noopener">進入${s.n}複習 →</a></div></article>`).join('');
+
+// 今日練習：使用者自訂每週排程（存在 localStorage）
+const X=[...S,{k:'rev',n:'錯題本'}];
+const DN=['日','一','二','三','四','五','六'];
+const DEF=[['rev'],['chi'],['eng'],['mat'],['soc'],['nat'],['rev']];
+const KEY='capHubPlan';
+let plan=DEF;
+try{const v=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(v)&&v.length===7)plan=v.map(d=>Array.isArray(d)?d.filter(k=>X.some(x=>x.k===k)):[])}catch(e){}
+const wd=new Date().getDay();
+const td=document.getElementById('today');
+function renderToday(){
+ document.querySelectorAll('.sc.pick').forEach(e=>e.classList.remove('pick'));
+ const ks=plan[wd]||[];
+ const subs=S.filter(s=>ks.includes(s.k));
+ let h=`週${DN[wd]}的練習：`;
+ if(!ks.length)h+='<span>今天休息，明天再衝！</span>';
+ h+=subs.map(s=>`<a href="${s.u}" target="_blank" rel="noopener">${s.n}</a>`).join('');
+ if(ks.includes('rev'))h+=`<span>＋ 打開各科<b>錯題本</b>再做一次</span>`;
+ h+=`<button class="edit" type="button" id="editBtn">自訂排程</button>`;
+ td.innerHTML=h;
+ subs.forEach(s=>document.getElementById('sub-'+s.k).classList.add('pick'));
+ document.getElementById('editBtn').addEventListener('click',openDlg);
+}
+const dlg=document.getElementById('dlg'),pt=document.getElementById('pt');
+let draft;
+const COL={chi:'var(--chi)',eng:'var(--eng)',mat:'var(--mat)',soc:'var(--soc)',nat:'var(--nat)',rev:'#1d1a17'};
+const SH={chi:'國',eng:'英',mat:'數',soc:'社',nat:'自',rev:'錯'};
+function drawPt(){
+ const order=[1,2,3,4,5,6,0];
+ pt.innerHTML='<span></span>'+X.map(x=>`<span class="h">${x.n}</span>`).join('')+
+  order.map(d=>`<span class="d${d===wd?' now':''}">週${DN[d]}</span>`+X.map(x=>`<button type="button" class="tg" style="--c:${COL[x.k]}" data-d="${d}" data-k="${x.k}" aria-pressed="${draft[d].includes(x.k)}" aria-label="週${DN[d]} ${x.n}">${SH[x.k]}</button>`).join('')).join('');
+}
+function openDlg(){draft=plan.map(d=>[...d]);drawPt();if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')}
+pt.addEventListener('click',e=>{const b=e.target.closest('.tg');if(!b)return;const d=+b.dataset.d,k=b.dataset.k;const a=draft[d];const i=a.indexOf(k);i<0?a.push(k):a.splice(i,1);b.setAttribute('aria-pressed',i<0)});
+document.getElementById('ptReset').addEventListener('click',()=>{draft=DEF.map(d=>[...d]);drawPt()});
+document.getElementById('ptCancel').addEventListener('click',()=>dlg.close());
+document.getElementById('dlgF').addEventListener('submit',()=>{plan=draft;try{localStorage.setItem(KEY,JSON.stringify(plan))}catch(e){}renderToday()});
+renderToday();
+
+// 瀏覽次數（GoatCounter）
+if(GOATCOUNTER_CODE){
+ const base=`https://${GOATCOUNTER_CODE}.goatcounter.com`;
+ const sc=document.createElement('script');
+ sc.async=true;sc.src='https://gc.zgo.at/count.js';sc.dataset.goatcounter=base+'/count';
+ document.body.appendChild(sc);
+ const get=q=>fetch(base+'/counter/TOTAL.json'+q).then(r=>r.ok?r.json():null).then(j=>j&&j.count!=null?String(j.count):null).catch(()=>null);
+ const n=new Date(),ymd=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`;
+ Promise.all([get(`?start=${ymd}&end=${ymd}`),get('')]).then(([t,a])=>{
+  if(a==null)return;
+  document.getElementById('viewsN').textContent=a;
+  document.getElementById('viewsT').textContent=t==null?'0':t;
+  document.getElementById('views').hidden=false;
+ });
+}
+
+// 倒數
+const target=new Date(2027,4,15,8,30,0);
+const dEl=document.getElementById('cdDays'),hEl=document.getElementById('cdHms');
+const pad=n=>String(n).padStart(2,'0');
+function tick(){
+ let ms=target-new Date();
+ if(ms<=0){dEl.innerHTML='0<span>天</span>';hEl.textContent='會考加油！';return}
+ const d=Math.floor(ms/864e5);ms-=d*864e5;
+ const h=Math.floor(ms/36e5);ms-=h*36e5;
+ const m=Math.floor(ms/6e4);const s=Math.floor((ms-m*6e4)/1e3);
+ dEl.innerHTML=`${d}<span>天</span>`;
+ hEl.textContent=`${pad(h)} 時 ${pad(m)} 分 ${pad(s)} 秒`;
+}
+tick();setInterval(tick,1000);
+
+// 考程
+const D=[
+ {n:'第一天（星期六）',r:[['08:30','社會',70,'soc'],['10:30','數學',80,'mat'],['13:50','國文',70,'chi'],['15:50','寫作測驗',50,'chi']]},
+ {n:'第二天（星期日）',r:[['08:30','自然',70,'nat'],['10:30','英語閱讀',60,'eng'],['12:05','英語聽力',25,'eng']]}
+];
+document.getElementById('days').innerHTML=D.map(d=>`<div class="day"><h3>${d.n}</h3>${d.r.map(r=>`<div class="row"><div class="t">${r[0]}</div><div><div class="bar" style="width:${Math.max(r[2]/80*100,38)}%;background:var(--${r[3]})">${r[1]} ${r[2]} 分</div></div></div>`).join('')}</div>`).join('');
+}
+</script>
+</body>
+</html>
