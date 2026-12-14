@@ -273,6 +273,14 @@ if(location.hostname.endsWith(".github.io")){
   a.append(i);b.append(a);
 }}
 
+// 會考官網：另開一個新視窗（被瀏覽器擋下時，退回開新分頁）
+document.querySelectorAll('a[href^="https://cap.rcpet.edu.tw"]').forEach(l=>l.addEventListener('click',e=>{
+ const w=Math.min(1200,screen.availWidth-40),h=Math.min(860,screen.availHeight-60);
+ let win=null;
+ try{win=window.open(l.href,'capOfficial',`popup=yes,width=${w},height=${h},left=${(screen.availWidth-w)/2|0},top=${(screen.availHeight-h)/2|0}`)}catch(err){}
+ if(win){e.preventDefault();try{win.opener=null;win.focus()}catch(err){}}
+}));
+
 // 倒數
 const target=new Date(2027,4,15,8,30,0);
 const dEl=document.getElementById('cdDays'),hEl=document.getElementById('cdHms');
