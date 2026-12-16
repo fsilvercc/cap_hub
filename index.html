@@ -46,6 +46,8 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 
 <style>
 .hero{background:var(--red);color:#fff;padding:28px 0 120px;position:relative;transition:background .6s}
+.upd{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:15px;color:#fff;background:rgba(0,0,0,.2);border-radius:12px;padding:6px 12px}
+.upd b{color:var(--yel)}
 .hero .mood{display:inline-block;background:rgba(0,0,0,.22);border-radius:999px;padding:4px 14px;font-size:15px;font-weight:700;margin-bottom:14px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
 .hero h1{font-size:clamp(36px,6vw,60px);font-weight:900;line-height:1.05}
@@ -86,6 +88,7 @@ dialog::backdrop{background:rgba(20,10,5,.55)}
       <div class="mood" id="mood" hidden></div>
       <h1>國英數社自<br>一站練到會考</h1>
       <p>五科歷屆試題都整理成心智圖：先看哪些考點最常考，再直接線上作答、對答案、看解析，答錯的題目自動收進錯題本。</p>
+      <div class="upd"><b>2026/12/16 更新</b>五科試題解析全部完成</div>
       <div class="today" id="today"></div>
     </div>
     <div class="cd" aria-live="off">
@@ -182,7 +185,7 @@ dialog::backdrop{background:rgba(20,10,5,.55)}
 </style>
 <footer class="foot">
   <div class="wrap">
-    <div><b>會考五科複習總站</b><br>製作：陳國坤（桃園市立過嶺國民中學）<br>聯絡信箱：<a href="mailto:fsilver@mail.gljh.tyc.edu.tw" style="color:#fff;overflow-wrap:anywhere">fsilver@mail.gljh.tyc.edu.tw</a><span class="hits" id="hits" hidden></span></div>
+    <div><b>會考五科複習總站</b><br>製作：陳國坤（桃園市立過嶺國民中學）<br>聯絡信箱：<a href="mailto:fsilver@mail.gljh.tyc.edu.tw" style="color:#fff;overflow-wrap:anywhere">fsilver@mail.gljh.tyc.edu.tw</a><br>網站更新：2026 年 12 月 16 日（各科解析已全部完成）<span class="hits" id="hits" hidden></span></div>
     <div>試題來源：<a href="https://cap.rcpet.edu.tw/" target="_blank" rel="noopener" style="color:#fff">國中教育會考官方網站</a>歷屆試題本與參考答案<br>僅供學生複習使用</div>
   </div>
 </footer>
@@ -202,11 +205,11 @@ dialog::backdrop{background:rgba(20,10,5,.55)}
 <script>
 {
 const S=[
- {k:'chi',g:'國',n:'國文',u:'https://fsilvercc.github.io/chinese_cap/',y:'111–115',e:'含 111 補考',t:['五大領域分類','題組附閱讀資料'],f:['題組作答時自動附上閱讀文本','可依主題、出題頻率、年份排序'],m:'國文 70 分鐘＋寫作測驗 50 分鐘'},
- {k:'eng',g:'英',n:'英語',u:'https://fsilvercc.github.io/english_cap/',y:'110–115',e:'含補考',t:['字彙','文法','語用','克漏字','閱讀理解'],f:['可切換單題或題組作答','可依主題、年份、出題頻率排序'],m:'閱讀 60 分鐘＋聽力 25 分鐘'},
- {k:'mat',g:'數',n:'數學',u:'https://fsilvercc.github.io/math-cap/',y:'111–115',e:'選擇＋非選擇',t:['數與量','代數','坐標與函數','幾何','統計與機率'],f:['第 1–15 題多附解題影片','可依年份整份練習，錯題本可匯出'],m:'數學 80 分鐘'},
- {k:'soc',g:'社',n:'社會',u:'https://fsilvercc.github.io/society_cap/',y:'108–115',e:'含補考',t:['地理','歷史','公民','27 個主題'],f:['作答後直接看解析','可依主題或年份瀏覽'],m:'社會 70 分鐘'},
- {k:'nat',g:'自',n:'自然',u:'https://fsilvercc.github.io/nature_cap/',y:'111–115',e:'含 111 補考',t:['生物','化學','物理','地球科學'],f:['列出五年來每年都考的考點','附解析，錯題本可匯出'],m:'自然 70 分鐘'}
+ {k:'chi',g:'國',n:'國文',u:'https://fsilvercc.github.io/chinese_cap/',y:'111–115',e:'含 111 補考',t:['五大領域分類','題組附閱讀資料'],f:['每題附解析','題組作答時自動附上閱讀文本','可依主題、出題頻率、年份排序'],m:'國文 70 分鐘＋寫作測驗 50 分鐘'},
+ {k:'eng',g:'英',n:'英語',u:'https://fsilvercc.github.io/english_cap/',y:'110–115',e:'含補考',t:['字彙','文法','語用','克漏字','閱讀理解'],f:['每題附解析','可切換單題或題組作答','可依主題、年份、出題頻率排序'],m:'閱讀 60 分鐘＋聽力 25 分鐘'},
+ {k:'mat',g:'數',n:'數學',u:'https://fsilvercc.github.io/math-cap/',y:'111–115',e:'選擇＋非選擇',t:['數與量','代數','坐標與函數','幾何','統計與機率'],f:['每題附解析，第 1–15 題多附解題影片','可依年份整份練習，錯題本可匯出'],m:'數學 80 分鐘'},
+ {k:'soc',g:'社',n:'社會',u:'https://fsilvercc.github.io/society_cap/',y:'108–115',e:'含補考',t:['地理','歷史','公民','27 個主題'],f:['每題附解析，作答後直接看','可依主題或年份瀏覽'],m:'社會 70 分鐘'},
+ {k:'nat',g:'自',n:'自然',u:'https://fsilvercc.github.io/nature_cap/',y:'111–115',e:'含 111 補考',t:['生物','化學','物理','地球科學'],f:['每題附解析','列出五年來每年都考的考點','錯題本可匯出'],m:'自然 70 分鐘'}
 ];
 const grid=document.getElementById('grid');
 grid.innerHTML=S.map(s=>`<article class="sc" id="sub-${s.k}" style="--c:var(--${s.k})">
